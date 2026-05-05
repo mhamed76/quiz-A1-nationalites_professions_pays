@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz FLE – Niveau A1 | Nationalités · Professions · Articles</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=DM+Sans:wght@300;400;500&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --blue:#1a3a6b;--blue-light:#e8eef8;--blue-mid:#4a72b8;
+    --gold:#c8a84b;--gold-light:#fdf6e3;
+    --green:#1a6b3a;--green-light:#e8f8ee;
+    --red:#8b1a1a;--red-light:#f8e8e8;
+    --gray:#6b7280;--gray-light:#f4f4f2;
+    --white:#ffffff;--text:#1c1c1e;--border:#ddd8ce;
+    --radius:12px;--radius-sm:8px;
+  }
+  body{font-family:'DM Sans',sans-serif;background:#f7f5f0;color:var(--text);min-height:100vh}
+
+  header{background:var(--blue);padding:3rem 2rem 2.5rem;text-align:center;position:relative;overflow:hidden}
+  header::before{content:'';position:absolute;top:-60px;left:-60px;width:200px;height:200px;border-radius:50%;background:rgba(200,168,75,0.12)}
+  header::after{content:'';position:absolute;bottom:-40px;right:-40px;width:150px;height:150px;border-radius:50%;background:rgba(200,168,75,0.08)}
+  .flag{display:flex;gap:6px;justify-content:center;margin-bottom:1.2rem}
+  .flag span{width:28px;height:20px;border-radius:3px}
+  .flag .f1{background:#002395}.flag .f2{background:#fff}.flag .f3{background:#ed2939}
+  header h1{font-family:'Playfair Display',serif;color:var(--white);font-size:2.2rem;font-weight:600;line-height:1.2;margin-bottom:.6rem}
+  header p{color:rgba(255,255,255,0.72);font-size:1rem;font-weight:300;letter-spacing:.02em}
+  .level-badge{display:inline-block;margin-top:1rem;background:var(--gold);color:var(--blue);font-size:.78rem;font-weight:500;padding:.3rem .9rem;border-radius:20px;letter-spacing:.08em;text-transform:uppercase}
+
+  .progress-wrap{background:var(--white);border-bottom:1px solid var(--border);padding:1rem 2rem;position:sticky;top:0;z-index:100;display:flex;align-items:center;gap:1.5rem}
+  .progress-bar{flex:1;height:6px;background:#e5e1d8;border-radius:3px;overflow:hidden}
+  .progress-fill{height:100%;background:linear-gradient(90deg,var(--blue-mid),var(--gold));border-radius:3px;transition:width .4s ease;width:0%}
+  .progress-label{font-size:.82rem;color:var(--gray);min-width:80px;text-align:right}
+
+  main{max-width:760px;margin:0 auto;padding:2rem 1.5rem 4rem}
+
+  .section-title{display:flex;align-items:center;gap:1rem;margin:2.5rem 0 1.5rem}
+  .section-title h2{font-family:'Playfair Display',serif;font-size:1.45rem;color:var(--blue);font-weight:500}
+  .section-icon{width:42px;height:42px;border-radius:10px;background:var(--blue-light);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+  .section-sep{flex:1;height:1px;background:var(--border)}
+
+  .question-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:1.6rem 1.8rem;margin-bottom:1.2rem;transition:box-shadow .2s}
+  .question-card:hover{box-shadow:0 2px 16px rgba(26,58,107,.07)}
+  .q-number{font-size:.75rem;font-weight:500;color:var(--gray);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.5rem}
+  .q-text{font-size:1.05rem;color:var(--text);line-height:1.6;margin-bottom:1.2rem;font-weight:400}
+  .q-text strong{color:var(--blue);font-weight:500}
+  .q-ar{font-family:'Amiri',serif;font-size:.95rem;color:var(--gray);direction:rtl;text-align:right;border-right:3px solid var(--gold);padding:.4rem .75rem .4rem 0;margin-top:.45rem;line-height:1.8;background:var(--gold-light);border-radius:0 var(--radius-sm) var(--radius-sm) 0}
+
+  .choices{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+  @media(max-width:500px){.choices{grid-template-columns:1fr}}
+  .choice{border:1.5px solid var(--border);border-radius:var(--radius-sm);padding:.75rem 1rem;cursor:pointer;font-size:.95rem;font-family:'DM Sans',sans-serif;background:var(--white);color:var(--text);text-align:left;transition:all .18s;display:flex;align-items:center;gap:.7rem}
+  .choice:hover:not(:disabled){background:var(--blue-light);border-color:var(--blue-mid);color:var(--blue)}
+  .choice .letter{width:24px;height:24px;border-radius:6px;background:var(--gray-light);font-size:.78rem;font-weight:500;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .18s}
+  .choice:hover:not(:disabled) .letter{background:var(--blue-mid);color:var(--white)}
+  .choice.correct{background:var(--green-light);border-color:var(--green);color:var(--green)}
+  .choice.correct .letter{background:var(--green);color:var(--white)}
+  .choice.wrong{background:var(--red-light);border-color:var(--red);color:var(--red)}
+  .choice.wrong .letter{background:var(--red);color:var(--white)}
+  .choice.show-correct{background:var(--green-light);border-color:var(--green);color:var(--green);opacity:.7}
+  .choice.show-correct .letter{background:var(--green);color:var(--white)}
+  .choice:disabled{cursor:not-allowed}
+
+  .justification{margin-top:1rem;padding:.85rem 1.1rem;border-radius:var(--radius-sm);font-size:.9rem;line-height:1.6;display:none;animation:fadeIn .25s ease}
+  .justification.show{display:block}
+  .justification.correct-jus{background:var(--green-light);border-left:3px solid var(--green);color:#14532d}
+  .justification.wrong-jus{background:var(--red-light);border-left:3px solid var(--red);color:#7f1d1d}
+  .jus-icon{font-weight:500;margin-bottom:.2rem;font-size:.85rem;text-transform:uppercase;letter-spacing:.06em;opacity:.7}
+  .justification strong{font-weight:500}
+
+  @keyframes fadeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+
+  .result-panel{background:var(--blue);border-radius:var(--radius);padding:2.5rem;text-align:center;margin-top:2.5rem;display:none}
+  .result-panel.show{display:block;animation:fadeIn .4s ease}
+  .result-score{font-family:'Playfair Display',serif;font-size:3.5rem;color:var(--white);font-weight:600}
+  .result-sub{color:rgba(255,255,255,0.7);font-size:1rem;margin-top:.4rem}
+  .result-detail{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1.8rem 0}
+  .result-item{background:rgba(255,255,255,0.1);border-radius:var(--radius-sm);padding:1rem}
+  .result-item-score{font-size:1.5rem;color:var(--gold);font-weight:500}
+  .result-item-label{font-size:.8rem;color:rgba(255,255,255,0.65);margin-top:.3rem}
+  .result-msg{color:rgba(255,255,255,0.85);font-size:1rem;line-height:1.6;margin:1rem 0}
+  .btn-restart{display:inline-block;margin-top:1.2rem;background:var(--gold);color:var(--blue);font-family:'DM Sans',sans-serif;font-size:.95rem;font-weight:500;padding:.8rem 2rem;border-radius:30px;border:none;cursor:pointer;letter-spacing:.03em;transition:opacity .2s}
+  .btn-restart:hover{opacity:.88}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="flag"><span class="f1"></span><span class="f2"></span><span class="f3"></span></div>
+  <h1>Quiz de Français<br>Niveau A1</h1>
+  <p>Nationalités · Professions · Articles des pays</p>
+  <span class="level-badge">A1 — Débutant</span>
+</header>
+
+<div class="progress-wrap" id="progressWrap" style="display:none">
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  <span class="progress-label" id="progressLabel">0 / 30</span>
+</div>
+
+<main>
+
+  <!-- SECTION 1 -->
+  <div class="section-title">
+    <div class="section-icon">🌍</div>
+    <h2>Les nationalités</h2>
+    <div class="section-sep"></div>
+  </div>
+
+  <!-- SECTION 2 -->
+  <div id="section2-title" class="section-title" style="display:none">
+    <div class="section-icon">💼</div>
+    <h2>Les professions</h2>
+    <div class="section-sep"></div>
+  </div>
+
+  <!-- SECTION 3 -->
+  <div id="section3-title" class="section-title" style="display:none">
+    <div class="section-icon">🇫🇷</div>
+    <h2>Les articles des pays</h2>
+    <div class="section-sep"></div>
+  </div>
+
+  <div id="quiz-container"></div>
+  <div class="result-panel" id="resultPanel"></div>
+
+</main>
+
+<script>
+const questions = [
+  {section:1,text:'Marie vient de <strong>Paris</strong>. Elle est…',ar:'ماري تأتي من باريس. هي…',choices:['italienne','française','espagnole','allemande'],answer:1,jus:'Paris est la capitale de la <strong>France</strong>. Une personne née en France est <strong>française</strong> (féminin) ou <em>français</em> (masculin). La France → français/française.'},
+  {section:1,text:'Carlos vient de <strong>Madrid</strong>. Il est…',ar:'كارلوس يأتي من مدريد. هو…',choices:['mexicain','portugais','espagnol','brésilien'],answer:2,jus:'Madrid est la capitale de l\'<strong>Espagne</strong>. Une personne née en Espagne est <strong>espagnol</strong> (masculin) ou <em>espagnole</em> (féminin). Notez : l\'adjectif de nationalité prend une majuscule seulement pour les noms de personnes.'},
+  {section:1,text:'Lucia vient de <strong>Rome</strong>. Elle est…',ar:'لوسيا تأتي من روما. هي…',choices:['grecque','française','roumaine','italienne'],answer:3,jus:'Rome est la capitale de l\'<strong>Italie</strong>. Une personne née en Italie est <strong>italienne</strong> (féminin) ou <em>italien</em> (masculin). Pour former le féminin, on ajoute souvent <em>-ne</em> au masculin.'},
+  {section:1,text:'Hans vient de <strong>Berlin</strong>. Il est…',ar:'هانس يأتي من برلين. هو…',choices:['autrichien','allemand','suisse','néerlandais'],answer:1,jus:'Berlin est la capitale de l\'<strong>Allemagne</strong>. Une personne née en Allemagne est <strong>allemand</strong> (masculin) ou <em>allemande</em> (féminin). Attention : on ne dit pas "germanais" en français !'},
+  {section:1,text:'Yuki vient de <strong>Tokyo</strong>. Elle est…',ar:'يوكي تأتي من طوكيو. هي…',choices:['coréenne','vietnamienne','chinoise','japonaise'],answer:3,jus:'Tokyo est la capitale du <strong>Japon</strong>. Une personne née au Japon est <strong>japonaise</strong> (féminin) ou <em>japonais</em> (masculin). Le féminin se forme en ajoutant <em>-e</em> au masculin.'},
+  {section:1,text:'Natasha vient de <strong>Moscou</strong>. Elle est…',ar:'ناتاشا تأتي من موسكو. هي…',choices:['ukrainienne','polonaise','russe','tchèque'],answer:2,jus:'Moscou est la capitale de la <strong>Russie</strong>. Une personne née en Russie est <strong>russe</strong>. Ce mot est identique au masculin et au féminin — il ne change pas !'},
+  {section:1,text:'James vient de <strong>Londres</strong>. Il est…',ar:'جيمس يأتي من لندن. هو…',choices:['australien','irlandais','américain','anglais'],answer:3,jus:'Londres est la capitale de l\'<strong>Angleterre</strong> (Royaume-Uni). Une personne née en Angleterre est <strong>anglais</strong> (masculin) ou <em>anglaise</em> (féminin). Ne pas confondre avec <em>britannique</em>, qui inclut toute la Grande-Bretagne.'},
+  {section:1,text:'Wei vient de <strong>Pékin</strong>. Il est…',ar:'وي يأتي من بكين. هو…',choices:['japonais','coréen','chinois','thaïlandais'],answer:2,jus:'Pékin (Beijing) est la capitale de la <strong>Chine</strong>. Une personne née en Chine est <strong>chinois</strong> (masculin) ou <em>chinoise</em> (féminin). Le féminin se forme en ajoutant <em>-e</em>.'},
+  {section:1,text:'Sofia vient de <strong>Brasília</strong>. Elle est…',ar:'صوفيا تأتي من برازيليا. هي…',choices:['espagnole','portugaise','mexicaine','brésilienne'],answer:3,jus:'Brasília est la capitale du <strong>Brésil</strong>. Une personne née au Brésil est <strong>brésilienne</strong> (féminin) ou <em>brésilien</em> (masculin). Attention à l\'accent et au double <em>l</em> !'},
+  {section:1,text:'Ahmed vient du <strong>Caire</strong>. Il est…',ar:'أحمد يأتي من القاهرة. هو…',choices:['algérien','tunisien','marocain','égyptien'],answer:3,jus:'Le Caire est la capitale de l\'<strong>Égypte</strong>. Une personne née en Égypte est <strong>égyptien</strong> (masculin) ou <em>égyptienne</em> (féminin). Notez l\'accent sur le É initial !'},
+
+  // PROFESSIONS
+  {section:2,text:'Paul travaille dans un <strong>hôpital</strong>. Il soigne les malades. Il est…',ar:'بول يعمل في مستشفى. يعالج المرضى. هو…',choices:['professeur','médecin','cuisinier','avocat'],answer:1,jus:'Un <strong>médecin</strong> travaille dans un hôpital ou une clinique et soigne les patients. En français, après <em>être</em> + profession, on n\'utilise pas d\'article : on dit "Il est médecin" (pas "il est <em>un</em> médecin").'},
+  {section:2,text:'Sophie <strong>enseigne les mathématiques</strong> dans un collège. Elle est…',ar:'صوفي تُدرِّس الرياضيات في متوسطة. هي…',choices:['infirmière','journaliste','professeure','avocate'],answer:2,jus:'Une <strong>professeure</strong> (ou professeur, les deux sont acceptés) enseigne dans une école, un collège ou un lycée. On peut aussi dire "enseignante". Structure : <em>Elle est professeure.</em>'},
+  {section:2,text:'Marco <strong>fait la cuisine</strong> dans un restaurant étoilé. Il est…',ar:'ماركو يطبخ في مطعم راقٍ. هو…',choices:['pompier','cuisinier','ingénieur','vendeur'],answer:1,jus:'Un <strong>cuisinier</strong> (féminin : cuisinière) prépare les plats dans un restaurant. On l\'appelle aussi "chef cuisinier" ou "chef" dans les grands restaurants.'},
+  {section:2,text:'Emma <strong>défend ses clients</strong> au tribunal. Elle est…',ar:'إيما تُدافع عن موكليها في المحكمة. هي…',choices:['actrice','secrétaire','avocate','pharmacienne'],answer:2,jus:'Une <strong>avocate</strong> (masculin : avocat) représente et défend ses clients devant les tribunaux. Elle connaît les lois et le droit. Structure : <em>Elle est avocate.</em>'},
+  {section:2,text:'Tom <strong>écrit des articles</strong> pour un grand journal. Il est…',ar:'توم يكتب مقالات لجريدة كبرى. هو…',choices:['chanteur','acteur','journaliste','architecte'],answer:2,jus:'Un <strong>journaliste</strong> écrit des articles pour un journal, une revue ou un site. Ce mot est identique au masculin et au féminin : <em>un journaliste / une journaliste</em>.'},
+  {section:2,text:'Camille <strong>joue des rôles</strong> dans des films. Elle est…',ar:'كاميل تؤدي أدواراً في الأفلام. هي…',choices:['danseuse','actrice','chanteuse','photographe'],answer:1,jus:'Une <strong>actrice</strong> (masculin : acteur) joue des rôles dans des films, des séries ou au théâtre. Attention : le féminin est <em>actrice</em>, pas "actrisse" !'},
+  {section:2,text:'Lucas <strong>étudie à l\'université</strong> de Lyon. Il est…',ar:'لوكاس يدرس في جامعة ليون. هو…',choices:['directeur','professeur','étudiant','chercheur'],answer:2,jus:'Un <strong>étudiant</strong> (féminin : étudiante) est une personne qui fait des études supérieures à l\'université ou dans une grande école. Structure : <em>Il est étudiant.</em>'},
+  {section:2,text:'Inès travaille dans une <strong>pharmacie</strong> et vend des médicaments. Elle est…',ar:'إينيس تعمل في صيدلية وتبيع الأدوية. هي…',choices:['médecin','infirmière','pharmacienne','dentiste'],answer:2,jus:'Une <strong>pharmacienne</strong> (masculin : pharmacien) vend des médicaments et donne des conseils de santé dans une pharmacie. À ne pas confondre avec le <em>médecin</em>, qui donne des consultations.'},
+  {section:2,text:'Kévin intervient lors des <strong>incendies</strong> pour sauver des vies. Il est…',ar:'كيفين يتدخل عند الحرائق لإنقاذ الأرواح. هو…',choices:['policier','pompier','militaire','ambulancier'],answer:1,jus:'Un <strong>pompier</strong> éteint les incendies et porte secours aux personnes en danger. En France, on dit aussi <em>sapeur-pompier</em>. Le mot "pompier" n\'a pas de forme féminine courante, on dit "une femme pompier".'},
+  {section:2,text:'Léa <strong>soigne les patients</strong> et aide les médecins à l\'hôpital. Elle est…',ar:'ليا تعتني بالمرضى وتساعد الأطباء في المستشفى. هي…',choices:['médecin','kinésithérapeute','infirmière','sage-femme'],answer:2,jus:'Une <strong>infirmière</strong> (masculin : infirmier) soigne les patients et assiste les médecins à l\'hôpital ou dans une clinique. C\'est une profession essentielle dans le système de santé.'},
+
+  // ARTICLES DES PAYS
+  {section:3,text:'Choisissez le bon article :<br><em>___ France est un pays magnifique.</em>',ar:'اختر الأداة الصحيحة :<br><em>___ فرنسا بلدٌ رائع.</em>',choices:['Le','La','L\'','Les'],answer:1,jus:'"France" est un nom <strong>féminin</strong> (il se termine par <em>-e</em>). Il commence par la consonne <strong>F</strong>, donc pas d\'élision. On utilise <strong>La</strong> : <em>La France</em>. Règle : pays féminins → <em>la</em> (sauf voyelle → <em>l\'</em>).'},
+  {section:3,text:'Choisissez le bon article :<br><em>___ Japon est en Asie.</em>',ar:'اختر الأداة الصحيحة :<br><em>___ اليابان في آسيا.</em>',choices:['La','L\'','Le','Les'],answer:2,jus:'"Japon" est un nom <strong>masculin</strong> (il ne se termine pas par <em>-e</em>). Il commence par la consonne <strong>J</strong>. On utilise <strong>Le</strong> : <em>Le Japon</em>. Règle : pays masculins commençant par une consonne → <em>le</em>.'},
+  {section:3,text:'Choisissez le bon article :<br><em>___ Italie est célèbre pour ses pâtes.</em>',ar:'اختر الأداة الصحيحة :<br><em>___ إيطاليا مشهورة بالمعكرونة.</em>',choices:['La','L\'','Le','Les'],answer:1,jus:'"Italie" est un nom féminin, mais il commence par la voyelle <strong>I</strong>. On fait une <strong>élision</strong> et on dit <strong>L\'</strong> : <em>L\'Italie</em>. Règle : devant une voyelle → toujours <em>l\'</em> (masculin ou féminin).'},
+  {section:3,text:'Choisissez le bon article :<br><em>___ États-Unis sont un grand pays.</em>',ar:'اختر الأداة الصحيحة :<br><em>___ الولايات المتحدة بلدٌ كبير.</em>',choices:['Le','La','L\'','Les'],answer:3,jus:'"États-Unis" est un nom <strong>pluriel</strong>. Devant les noms de pays au pluriel, on utilise toujours <strong>Les</strong> : <em>Les États-Unis</em>. Autres exemples : <em>les Pays-Bas, les Philippines, les Antilles</em>.'},
+  {section:3,text:'Choisissez le bon article :<br><em>___ Espagne est en Europe.</em>',ar:'اختر الأداة الصحيحة :<br><em>___ إسبانيا في أوروبا.</em>',choices:['La','Le','L\'','Les'],answer:2,jus:'"Espagne" est un nom féminin, mais il commence par la voyelle <strong>E</strong>. On fait une élision et on dit <strong>L\'</strong> : <em>L\'Espagne</em>. Règle : voyelle initiale → <em>l\'</em> (élision obligatoire, peu importe le genre).'},
+  {section:3,text:'Choisissez le bon article :<br><em>___ Maroc est en Afrique du Nord.</em>',ar:'اختر الأداة الصحيحة :<br><em>___ المغرب في شمال أفريقيا.</em>',choices:['La','L\'','Les','Le'],answer:3,jus:'"Maroc" est un nom <strong>masculin</strong> (il ne se termine pas par <em>-e</em>). Il commence par la consonne <strong>M</strong>. On utilise <strong>Le</strong> : <em>Le Maroc</em>. Autres pays masculins : <em>le Portugal, le Brésil, le Canada</em>.'},
+  {section:3,text:'Choisissez le bon article :<br><em>___ Chine est le pays le plus peuplé du monde.</em>',ar:'اختر الأداة الصحيحة :<br><em>___ الصين أكثر دول العالم سكاناً.</em>',choices:['L\'','La','Le','Les'],answer:1,jus:'"Chine" est un nom <strong>féminin</strong> (il se termine par <em>-e</em>). Il commence par la consonne <strong>Ch</strong>. On utilise <strong>La</strong> : <em>La Chine</em>. Autres pays féminins : <em>la France, la Russie, la Belgique</em>.'},
+  {section:3,text:'Choisissez le bon article :<br><em>___ Brésil est connu pour son carnaval.</em>',ar:'اختر الأداة الصحيحة :<br><em>___ البرازيل مشهورة بكرنفالها.</em>',choices:['La','L\'','Le','Les'],answer:2,jus:'"Brésil" est un nom <strong>masculin</strong> (il ne se termine pas par <em>-e</em>). Il commence par la consonne <strong>B</strong>. On utilise <strong>Le</strong> : <em>Le Brésil</em>. Pour dire "j\'habite au Brésil", on utilise <em>au</em> (= à + le).'},
+  {section:3,text:'Choisissez le bon article :<br><em>___ Portugal est à l\'ouest de l\'Espagne.</em>',ar:'اختر الأداة الصحيحة :<br><em>___ البرتغال تقع غرب إسبانيا.</em>',choices:['La','L\'','Les','Le'],answer:3,jus:'"Portugal" est un nom <strong>masculin</strong> (il ne se termine pas par <em>-e</em>). Il commence par la consonne <strong>P</strong>. On utilise <strong>Le</strong> : <em>Le Portugal</em>. Attention : bien que proche géographiquement, ce n\'est pas l\'Espagne !'},
+  {section:3,text:'Choisissez le bon article :<br><em>___ Australie est aussi un continent.</em>',ar:'اختر الأداة الصحيحة :<br><em>___ أستراليا قارةٌ أيضاً.</em>',choices:['La','Le','L\'','Les'],answer:2,jus:'"Australie" est un nom féminin (terminaison en <em>-ie</em>), mais il commence par la voyelle <strong>A</strong>. On fait une élision : <strong>L\'</strong> : <em>L\'Australie</em>. Règle générale : voyelle initiale → toujours <em>l\'</em>.'}
+];
+
+let answered = 0;
+const total = questions.length;
+let scores = [0,0,0];
+
+function buildQuiz(){
+  const container = document.getElementById('quiz-container');
+  questions.forEach((q,i)=>{
+    const card = document.createElement('div');
+    card.className = 'question-card';
+    card.id = 'q'+i;
+    card.innerHTML = `
+      <div class="q-number">Question ${i+1} / ${total}</div>
+      <div class="q-text">${q.text}</div>
+      <div class="q-ar">${q.ar}</div>
+      <div class="choices" id="choices-${i}">
+        ${q.choices.map((c,ci)=>`
+          <button class="choice" data-qi="${i}" data-ci="${ci}" onclick="answer(${i},${ci})">
+            <span class="letter">${['A','B','C','D'][ci]}</span>${c}
+          </button>`).join('')}
+      </div>
+      <div class="justification" id="jus-${i}"></div>
+    `;
+    container.appendChild(card);
+
+    if(q.section===2 && i===10){
+      container.insertBefore(document.getElementById('section2-title'), card);
+      document.getElementById('section2-title').style.display='flex';
+    }
+    if(q.section===3 && i===20){
+      container.insertBefore(document.getElementById('section3-title'), card);
+      document.getElementById('section3-title').style.display='flex';
+    }
+  });
+  document.getElementById('progressWrap').style.display='flex';
+}
+
+function answer(qi,ci){
+  const q = questions[qi];
+  const choices = document.querySelectorAll(`#choices-${qi} .choice`);
+  choices.forEach(btn=>btn.disabled=true);
+
+  const isCorrect = ci === q.answer;
+  choices[ci].classList.add(isCorrect?'correct':'wrong');
+  if(!isCorrect) choices[q.answer].classList.add('show-correct');
+
+  if(isCorrect) scores[q.section-1]++;
+
+  const jus = document.getElementById('jus-'+qi);
+  jus.className = 'justification show '+(isCorrect?'correct-jus':'wrong-jus');
+  jus.innerHTML = `<div class="jus-icon">${isCorrect?'✓ Bravo !':'✗ Pas tout à fait…'}</div>${q.jus}`;
+
+  answered++;
+  document.getElementById('progressFill').style.width = (answered/total*100)+'%';
+  document.getElementById('progressLabel').textContent = answered+' / '+total;
+
+  if(answered===total) setTimeout(showResult,600);
+}
+
+function showResult(){
+  const panel = document.getElementById('resultPanel');
+  const total_score = scores[0]+scores[1]+scores[2];
+  let msg='', emoji='';
+  if(total_score>=27){msg='Excellent ! Tu maîtrises parfaitement ce niveau A1. Félicitations !';emoji='🏆';}
+  else if(total_score>=22){msg='Très bien ! Tu as une bonne base. Continue à pratiquer pour atteindre la perfection !';emoji='🌟';}
+  else if(total_score>=15){msg='Pas mal ! Tu progresses bien. Revois les points où tu as fait des erreurs.';emoji='💪';}
+  else{msg='Continue à t\'entraîner ! Relis les justifications et refais le quiz. Tu vas progresser !';emoji='📚';}
+
+  panel.className='result-panel show';
+  panel.innerHTML=`
+    <div style="font-size:2.5rem;margin-bottom:.5rem">${emoji}</div>
+    <div class="result-score">${total_score} / 30</div>
+    <div class="result-sub">Score final</div>
+    <div class="result-detail">
+      <div class="result-item">
+        <div class="result-item-score">${scores[0]}/10</div>
+        <div class="result-item-label">🌍 Nationalités</div>
+      </div>
+      <div class="result-item">
+        <div class="result-item-score">${scores[1]}/10</div>
+        <div class="result-item-label">💼 Professions</div>
+      </div>
+      <div class="result-item">
+        <div class="result-item-score">${scores[2]}/10</div>
+        <div class="result-item-label">🇫🇷 Articles des pays</div>
+      </div>
+    </div>
+    <div class="result-msg">${msg}</div>
+    <button class="btn-restart" onclick="location.reload()">🔄 Recommencer le quiz</button>
+  `;
+  panel.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+buildQuiz();
+</script>
+</body>
+</html>
